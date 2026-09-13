@@ -1,3 +1,4 @@
+* [[Home]]
 ## Week 1
 LOLBINS - https://lolbas-project.github.io/ <br>
 Preinstalled tools that can be used maliciously
