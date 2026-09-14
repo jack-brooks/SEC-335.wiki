@@ -18,7 +18,7 @@
 `tasklist.exe` | List running processes | Finds PIDs/security tools before `taskkill` or dumping | T1057 |
 `xcopy.exe` | Copy files/directories | Stages stolen files for exfiltration | T1074 |
 `reg.exe` | Query/edit registry | Checks stored creds, saves SAM/SYSTEM hives | T1012 |
-`ipconfig /all` | Display your IP/TCP configuration | Get a map of the victim's environment | T1016
+`ipconfig` | Display your IP/TCP configuration | Get a map of the victim's environment | T1016
 
 **Questions to Answer:**<br>
 Which LOLBin appears in both advisories?<br>
@@ -30,3 +30,34 @@ What is the "living off the land" naming convention based on?<br>
 
 ## Task 2: Discovery and Reconnaissance LOLBin Execution 
 **Objective:** Execute LOLBins used for system discovery and reconnaissance. Capture output and explain what each reveals to an attacker.<br>
+### 1. systeminfo 
+**Run:** `systeminfo`<br>
+**Output:**<br>
+<img width="620" height="500" alt="image" src="https://github.com/user-attachments/assets/d12f62ef-8163-463c-9357-f19235ae5e5d" /><br>
+**What it tells attackers:<br>**
+* Tells an attacker which known CVEs might still be exploitable 
+* OS build informs which post-exploitation tooling is compatible.
+### 2. ipconfig
+**Run:** `ipconfig /all`<br>
+**Output:**<br>
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/ee58fdba-c31e-47fd-8c9e-92e223409e37" /><br>
+**What it tells attackers:**<br>
+* Reveals internal network topology and address ranges
+* Lets an attacker calculate the subnet to scan/pivot into.
+### 3. net
+**Run:** `net user`
+**Output:**<br>
+<img width="500" height="120" alt="image" src="https://github.com/user-attachments/assets/d78baebb-f641-421b-82cb-fa81d61c0e59" /><br>
+**What it tells attackers:**
+Reveals target accounts for credential attacks or which accounts to impersonate.
+### 4. tasklist
+**Run:** `tasklist /v`
+**Output:**<br>
+<img width="550" height="410" alt="image" src="https://github.com/user-attachments/assets/91c62d13-1e73-4b5d-80d6-05d8617c645f" />
+**What it tells attackers:<br>**
+Reveals what defenses are active on the host and which PID to target for memory dumping.
+### 6. netstat
+**Run:** `netstat -ano`
+**Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/cc7ffab5-25ae-43c5-bc2a-234574d90704" /><br>
+Reveals active remote sessions and services running, useful for finding existing pivot points or unusual outbound connections.<br>
