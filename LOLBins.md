@@ -83,7 +83,9 @@ This tells an attacker that this account has previously authenticated to a remot
 ### Questions to Answer: 
 **Which binary revealed the most useful information for lateral movement?**<br>
 * `cmdkey /list` showed a next hop and a way to authenticate to it without cracking anything. Although if `cmdkey /list` had came back empty, `arp -a` would have been the most useful.<br>
+
 **Which binary's output would be most suspicious to a defender?<br>**
 * `cmdkey /list`because querying Windows Credential Manager from the command line is not something a typical user or most admins do as part of routine work.<br>
+
 **Why might a threat actor use wmic.exe instead of PowerShell for system queries?<br>**
 * More detection rules are turned towards powershell and wmic leaves less evidence of use.<br>
