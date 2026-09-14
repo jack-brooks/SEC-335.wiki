@@ -11,10 +11,17 @@
 `powershell.exe` | Scripting/automation | Queries logon events (4624), exfils to `.dat` files | T1059.001 |
 `certutil.exe` | Manage certificates | Downloads/encodes payloads under a trusted binary | T1105 |
 `dnscmd.exe` | Administer DNS server | Enumerates zones/records to map network | T1590 |
-`ldifde.exe` | Import/export AD objects | Dumps full AD structure to text file | T1069.002 |
-`makecab.exe` | Compress files to .cab | Compresses stolen data before exfil | T1560 |
+`systeminfo.exe` | Import/export AD objects | Dumps full AD structure to text file | T1069.002 |
+`ping.exe` | Tests network connectivity | Sweeps internal IPs to map reachable hosts | T1016.001 |
 `net.exe` | Manage users/groups/shares | Enumerates admins, maps `IPC$` shares | T1087.001 |
 `wevtutil.exe` | Query/manage event logs | Queries logons, then clears logs to hide activity | T1070.001 |
 `tasklist.exe` | List running processes | Finds PIDs/security tools before `taskkill` or dumping | T1057 |
 `xcopy.exe` | Copy files/directories | Stages stolen files for exfiltration | T1074 |
 `reg.exe` | Query/edit registry | Checks stored creds, saves SAM/SYSTEM hives | T1012 |
+
+**Questions to Answer: **
+Which LOLBin appears in both advisories? 
+* 
+Why do state-sponsored actors prefer LOLBins over custom malware? 
+
+What is the "living off the land" naming convention based on?
