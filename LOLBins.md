@@ -147,7 +147,7 @@ regsvr32.exe /s /n /u /i:C:\temp\test.sct scrobj.dll
 del C:\temp\test.sct
 ```
 **Output:**<br>
-<img width="717" height="437" alt="image" src="https://github.com/user-attachments/assets/67cc623a-75a4-4c89-b12c-7c819d7934ba" /><br>
+<img width="360" height="215" alt="image" src="https://github.com/user-attachments/assets/67cc623a-75a4-4c89-b12c-7c819d7934ba" /><br>
 **How it evades detection:**<br>
 * regsvr32.exe is a signed Microsoft binary meant to register COM DLLs, so it's rarely blocked by application allowlisting policies
 
@@ -186,9 +186,12 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe C:\temp\test.csproj
 del C:\temp\test.csproj
 ```
 <br>**Output:**<br>
+<img width="600" height="180" alt="image" src="https://github.com/user-attachments/assets/322511fd-c824-44b4-a5ac-b326904ca08c" />
 <br>
 **How it evades detection:**<br>
-* 
+* msbuild.exe is a signed Microsoft binary present on any system with the .NET Framework installed
+* The CodeTaskFactory feature lets a project file embed raw C# source that MSBuild compiles and executes entirely in memory at build time
+* Because .csproj/XML files aren't treated as executable content by most application allowlisting tools, this bypasses policies that block unsigned or unapproved binaries
 
 ## 6. rundll32.exe
 **MITRE ATT&CK ID:** T1218.011<br>
@@ -197,7 +200,7 @@ del C:\temp\test.csproj
 rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 ```
 **Output:**<br>
-<img width="701" height="442" alt="image" src="https://github.com/user-attachments/assets/840b6368-58ea-4745-b4be-facbac840a54" /><br>
+<img width="300" height="220" alt="image" src="https://github.com/user-attachments/assets/840b6368-58ea-4745-b4be-facbac840a54" /><br>
 **How it evades detection:**<br>
 * It's constantly invoked by Control Panel applets and background OS functions
 * It executes a function inside an existing DLL rather than launching a standalone .exe, the actual logic never needs its own executable file
