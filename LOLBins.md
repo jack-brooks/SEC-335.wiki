@@ -89,3 +89,62 @@ This tells an attacker that this account has previously authenticated to a remot
 
 **Why might a threat actor use wmic.exe instead of PowerShell for system queries?<br>**
 * More detection rules are turned towards powershell and wmic leaves less evidence of use.<br>
+
+## Task 3: Execution, Download, and Defense Evasion LOLBin Execution
+**Objective:** Execute LOLBins used for file download, code execution, and defense evasion. Capture output and explain how each technique evades detection.<br>
+
+## 1. certutil.exe
+**MITRE ATT&CK ID:** T1105<br>
+**Run:** `certutil -urlcache -split -f https://raw.githubusercontent.com/octocat/Hello-World/master/README C:\temp\test.txt`
+<br>**Output:**<br>
+**How it evades detection:**<br>
+* Signed Microsoft binary intended for certificate management, so it's rarely blocked by allowlisting, and its outbound HTTPS request blends in with normal certificate-verification traffic.
+
+## 2. powershell.exe
+**MITRE ATT&CK ID:** T1059.001<br>
+**Run:** `powershell.exe -Command "(New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/octocat/Hello-World/master/README') | Out-File C:\temp\ps_test.txt"`
+<br>**Output:**<br>
+**How it evades detection:**<br>
+* PowerShell can download and execute content entirely in memory without writing an executable to disk, and reflectively loaded code often bypasses signature-based antivirus that only scans files at rest.
+
+## 3. wmic.exe
+**MITRE ATT&CK ID:** T1047<br>
+**Run:** `wmic process call create "cmd.exe /c echo test > C:\temp\wmic_test.txt"`
+<br>**Output:**<br>
+**How it evades detection:**<br>
+* `wmic process call create` spawns a new process via the WMI provider rather than a direct shell invocation, so the resulting process tree can look like it was launched by the WMI service. 
+* Changes the true parent-child relationship that EDR tools often rely on.
+
+## 4. netsh.exe 
+**MITRE ATT&CK ID:** T1112<br>
+**Run:** 
+```
+netsh interface portproxy add v4tov4 listenport=8888 listenaddress=127.0.0.1 connectport=80 connectaddress=127.0.0.1
+netsh interface portproxy show v4tov4
+# clean up after:
+netsh interface portproxy delete v4tov4 listenaddress=127.0.0.1 listenport=8888
+```
+**Output:**<br>
+**How it evades detection:**<br>
+* The proxy rule is stored as a registry key rather than a running process, so there's no persistent process for EDR to flag
+* `netsh` is a routine admin tool
+
+## 5. wevtutil.exe
+**MITRE ATT&CK ID:** T1070.001<br>
+**Run:** `wevtutil qe Application /c:5 /f:text`
+<br>**Output:**<br>
+**How it evades detection:**<br>
+* `wevtutil cl <logname>` is a single native command that erases an entire event log, removing the evidentiary trail of prior actions faster and more completely than manually deleting individual entries
+
+## 6. vssadmin.exe
+**MITRE ATT&CK ID:** T1006<br>
+**Run:** 
+```
+vssadmin create shadow /for=C:
+vssadmin list shadows
+# clean up after:
+vssadmin delete shadows /for=C: /oldest
+```
+**Output:**<br>
+**How it evades detection:**<br>
+Volume Shadow Copies bypass normal file-locking protections, allowing access to files (like ntds.dit) that are otherwise locked and inaccessible while in use. Reads a point-in-time snapshot rather than the live file, so it doesn't touch the file in a way that file-access monitoring would catch.
