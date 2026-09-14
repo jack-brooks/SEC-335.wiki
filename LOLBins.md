@@ -19,9 +19,9 @@
 `xcopy.exe` | Copy files/directories | Stages stolen files for exfiltration | T1074 |
 `reg.exe` | Query/edit registry | Checks stored creds, saves SAM/SYSTEM hives | T1012 |
 
-**Questions to Answer: **
-Which LOLBin appears in both advisories? 
+**Questions to Answer: **<br>
+Which LOLBin appears in both advisories?<br>
 * 
-Why do state-sponsored actors prefer LOLBins over custom malware? 
+Why do state-sponsored actors prefer LOLBins over custom malware?<br>
 
-What is the "living off the land" naming convention based on?
+What is the "living off the land" naming convention based on?<br>
