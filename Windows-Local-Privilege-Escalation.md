@@ -48,8 +48,21 @@ Windows IP: 10.0.17.56<br>
 **4. Write a short summary on how to exploit each vulnerability.**<br>
 **5. Write a short summary on how to fix each vulnerability.**<br>
 
-[[10 vulnerabilities]]:<br>
-^ Moved because it was big and ugly
+### 10 Vulnerabilities
+*Note: All info was listed previously but I accidentally deleted it and I didn't feel like writing it all again so this is a much more concise summary of each vulnerability
+| # | Vulnerability | Weakness Exploited  |
+|-|-|-|
+| 1 | Unquoted Service Path | Windows parses unquoted paths with spaces token-by-token, trying each break point as a possible executable |
+| 2 | AlwaysInstallElevated | Registry policy makes ALL .msi installs run as SYSTEM regardless of user privilege | 
+| 3 | Weak Service Permissions | Any user can reconfigure the service's binary path via sc config | 
+| 4 | Weak Registry Permissions | Any user can write to the service's registry key, changing its ImagePath | 
+| 5 | DLL Hijaking | Service loads DLLs from a directory writable by any user | 
+| 6 | Missing Service Binary | Service points to a binary path that doesn't exist; anyone can drop one there | 
+| 7 | Writable PATH Directory | A directory earlier in system PATH than legitimate binaries is user-writable | 
+| 8 | Startup Folder Permissions | All users can write to a folder whose contents auto-run at login | 
+| 9 | Unattend.xml | Deployment file left on disk with plaintext admin credentials | 
+| 10 | Vulnerable Schedule Task | Task runs elevated but points to an unquoted/user-writable binary path |
+
 ## Task 3 - WinPEAS finds vulnerabilities
 * Not working so will skip (for now)<br>
 
