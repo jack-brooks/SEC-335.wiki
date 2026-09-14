@@ -44,7 +44,7 @@ What is the "living off the land" naming convention based on?<br>
 **What it tells attackers:**<br>
 * Reveals internal network topology and address ranges
 * Lets an attacker calculate the subnet to scan/pivot into.
-### 3. net
+### 3. net.exe
 **Run:** `net user`
 **Output:**<br>
 <img width="500" height="120" alt="image" src="https://github.com/user-attachments/assets/d78baebb-f641-421b-82cb-fa81d61c0e59" /><br>
@@ -53,11 +53,37 @@ Reveals target accounts for credential attacks or which accounts to impersonate.
 ### 4. tasklist
 **Run:** `tasklist /v`
 **Output:**<br>
-<img width="550" height="410" alt="image" src="https://github.com/user-attachments/assets/91c62d13-1e73-4b5d-80d6-05d8617c645f" />
+<img width="550" height="410" alt="image" src="https://github.com/user-attachments/assets/91c62d13-1e73-4b5d-80d6-05d8617c645f" /><br>
 **What it tells attackers:<br>**
 Reveals what defenses are active on the host and which PID to target for memory dumping.
-### 6. netstat
+### 5. netstat
 **Run:** `netstat -ano`
 **Output:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/cc7ffab5-25ae-43c5-bc2a-234574d90704" /><br>
 Reveals active remote sessions and services running, useful for finding existing pivot points or unusual outbound connections.<br>
+### 6. quser
+**Run:** `quser`
+**Output:**<br>
+<img width="837" height="68" alt="image" src="https://github.com/user-attachments/assets/f9fdf37d-c313-4c2e-bdb8-742d2d64a973" /><br>
+**What it tells attackers:**<br>
+Reveals who else has active or disconnected sessions on the box, giving a target list for credential theft.<br>
+### 7. arp
+**Run:** arp -a<br>
+**Output:**<br>
+<img width="537" height="365" alt="image" src="https://github.com/user-attachments/assets/c93b4eaa-8aa4-4210-b871-e851ffae1146" /><br>
+**What it tells attackers:<br>
+Reveals which other hosts on the local subnet this machine has recently communicated with, a quiet way to discover neighboring systems without sending new traffic.
+### 8. cmdkey.exe
+**Run:** `cmdkey /list`
+**Output:**<br>
+<img width="527" height="195" alt="image" src="https://github.com/user-attachments/assets/702090de-bf6e-4e98-8b6e-a55dbc4192c4" /><br>
+**What it tells attackers:**<br>
+This tells an attacker that this account has previously authenticated to a remote host via RDP and that Windows has cached those credentials for reuse. Meaning the attacker doesn't need to know the password to connect to that target, they can potentially reuse the cached credential directly.<br>
+
+### Questions to Answer: 
+**Which binary revealed the most useful information for lateral movement?**<br>
+* `cmdkey /list` showed a next hop and a way to authenticate to it without cracking anything. Although if `cmdkey /list` had came back empty, `arp -a` would have been the most useful.<br>
+**Which binary's output would be most suspicious to a defender?<br>**
+* `cmdkey /list`because querying Windows Credential Manager from the command line is not something a typical user or most admins do as part of routine work.<br>
+**Why might a threat actor use wmic.exe instead of PowerShell for system queries?<br>**
+* More detection rules are turned towards powershell and wmic leaves less evidence of use.<br>
