@@ -233,3 +233,6 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 * **Command:** `C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe C:\temp\test.csproj`<br>
 * **Output:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" />
+
+### Part B: Report
+[[LOLBin Threat Report]
