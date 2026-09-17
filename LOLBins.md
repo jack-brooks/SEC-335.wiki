@@ -1,5 +1,5 @@
 - [[Home]]
-## Task 1: LOLBin Identification and Documentation (25 points)
+## Task 1: LOLBin Identification and Documentation
 **Objective:** Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
 
 | Binary | Legitimate Purpose | Abuse Method | MITRE ATT&CK ID |
