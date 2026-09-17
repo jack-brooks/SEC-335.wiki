@@ -371,9 +371,11 @@ Write-Host "`n=== Scan Complete ===" -ForegroundColor Cyan
 * Enable Audit Process Creation with command-line logging via Group Policy: `Computer Configuration → Windows Settings → Security Settings → Advanced Audit Policy → Detailed Tracking → Audit Process Creation → Success.`
 * Enable PowerShell Script Block Logging and Module Logging via Group Policy: `Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell.`
 * Deploy Sysmon with the SwiftOnSecurity or equivalent configuration on all endpoints — default Windows audit policy does not capture command-line arguments for Event ID 4688, making Sysmon's Event ID 1 significantly more valuable.
-*Forward all Sysmon and Windows Security logs to a centralized SIEM. The ACSC advisory notes Volt Typhoon cleared logs on compromised hosts — centralized logging preserves evidence even after a local clear event.
+* Forward all Sysmon and Windows Security logs to a centralized SIEM. The ACSC advisory notes Volt Typhoon cleared logs on compromised hosts — centralized logging preserves evidence even after a local clear event.
+
+
 **Group Policy Settings:**
-|Setting | Path | Recommended Value |
+| Setting | Path | Recommended Value |
 |-|-|-|
 Command-line process auditing | Detailed Tracking → Audit Process Creation | Enabled
 PowerShell Script Block Logging	| Admin Templates → PowerShell | Enabled
