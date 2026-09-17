@@ -245,3 +245,4 @@ This report documents the hands-on analysis of 14 LOLBins sourced from two autho
 Both advisories document the activity of Volt Typhoon, a PRC state-sponsored threat actor that has compromised U.S. critical infrastructure including Communications, Energy, Transportation, and Water sectors using exclusively LOLBin-based tradecraft. The ACSC advisory assessed with high confidence that Volt Typhoon maintained persistent access to some victim environments for at least five years without detection, a capability directly enabled by their LOTL approach.
 
 ### LOLBin Documentation
+[Reference Table](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#task-1-lolbin-identification-and-documentation)
