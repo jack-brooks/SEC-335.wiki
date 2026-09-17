@@ -204,3 +204,32 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 **How it evades detection:**<br>
 * It's constantly invoked by Control Panel applets and background OS functions
 * It executes a function inside an existing DLL rather than launching a standalone .exe, the actual logic never needs its own executable file
+
+## Task 4: LOLBin Detection and Threat Report
+### Part A: Detection
+**WMIC.EXE** 
+* **Command:** `wmic process call create "cmd.exe /c echo test > C:\temp\wmic_test.txt"`<br>
+* **Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/9e61c639-87e1-4984-90c0-44e28a7497a0" />
+
+**POWERSHELL.EXE** 
+* **Command:** `powershell.exe -Command "Get-EventLog security -instanceid 4624"`<br>
+* **Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/af8d1d84-0a8e-451d-8961-79cfd5817c5b" />
+
+**REGSVR32.EXE** 
+* **Command:** `regsvr32.exe /s /n /u /i:C:\temp\test.sct scrobj.dll`<br>
+* **Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/18827328-083d-43c5-ae5f-638f60cfbb8e" />
+
+
+**RUNDLL.EXE** 
+* **Command:** `rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe`<br>
+* **Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/db8f0f26-1eb6-4db4-983d-6da944e6566e" />
+
+
+**MSBUILD** 
+* **Command:** `C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe C:\temp\test.csproj`<br>
+* **Output:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" />
