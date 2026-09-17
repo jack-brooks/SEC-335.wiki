@@ -1,4 +1,5 @@
 - [[Home]]
+- [Lab Summary](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#part-b-threat-report)
 # Task 1: LOLBin Identification and Documentation
 **Objective:** Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
 
@@ -248,4 +249,20 @@ Both advisories document the activity of Volt Typhoon, a PRC state-sponsored thr
 [Reference Table](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#task-1-lolbin-identification-and-documentation)
 <br>Both source advisories are part of the same Volt Typhoon reporting lineage — the ACSC February 2024 advisory explicitly builds on and cross-references the May 2023 CISA/NSA PDF. All 15 LOLBins referenced in the table appear in one or both documents' MITRE ATT&CK appendix tables or enumerated LOTL tool lists.
 
-### 
+### Execution Evidence
+1. [systeminfo](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#1-systeminfo)
+      * The output revealed OS build 17763, install date, patch level, and hotfix inventory. For an attacker, the hotfix list is the most valuable field. Absent hotfixes identify specific CVEs that remain exploitable on this host. The OS build number also confirms which post-exploitation tooling is compatible with this environment.
+2. [ipconfig](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#2-ipconfig)
+      * Output revealed the host's IPv4 address (10.0.17.56), subnet mask, default gateway (10.0.17.2), and DNS server addresses. This gives an attacker the local subnet range to calculate adjacent hosts, and the DNS server IP as a high-value lateral movement target since DNS servers typically have elevated network access.
+3. [quser](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#6-quser)
+      * Output showed 1 active session(s) on the host, including session state Active, idle time, and logon time. Unlike net user which shows account inventory, quser reveals who is currently logged in — a direct target list for session hijacking or credential interception. The ACSC advisory explicitly lists quser among Volt Typhoon's observed discovery commands.
+4. [net.exe](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#3-netexe)
+      * Output listed 5 local user accounts (Administrator, champuser, DefaultAccount, Guest, and WDAGUtility. This gives an attacker a full inventory of accounts to target for credential attacks, privilege escalation, or impersonation. Combined with quser, an attacker now knows both which accounts exist and which are actively in use.
+5. [tasklist](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#4-tasklist)
+      * Output listed all running processes including their PIDs, memory usage, and window titles. For an attacker, the most significant fields are the names of running security tools (AV/EDR processes) and the PID of lsass.exe, the latter being required for targeted memory dumping to extract credentials. Volt Typhoon was observed using tasklist /v immediately before taskkill commands in the ACSC advisory's documented command sequences.
+6. [netstat](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#5-netstat)
+      * Output revealed active/established connections, listening ports, and their associated PIDs. The ESTABLISHED state entries expose active remote sessions and their remote IP addresses — potential C2 channels or legitimate admin connections an attacker could leverage. The -o flag correlating ports to PIDs allows cross-referencing with tasklist /v output to identify exactly which process owns each connection.
+7. [arp](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#7-arp)
+      * The ARP cache revealed recently-communicated hosts including IP addresses and MAC addresses. Requiring no active scanning, it reads the local kernel's ARP table passively, generating zero network traffic. This makes it difficult to detect via network monitoring alone. The IP addresses exposed represent hosts this machine has recently communicated with and are therefore likely reachable lateral movement targets.
+8. [cmdkey.exe](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#8-cmdkeyexe)
+      * Output revealed stored credentials for target virtuallab/didlogical, indicating a previously saved RDP session. An attacker can potentially reuse these credentials directly for lateral movement without needing to crack any passwords.
