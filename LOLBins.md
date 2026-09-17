@@ -210,30 +210,31 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 ## Part A: Detection
 **WMIC.EXE** 
 * **Command:** `wmic process call create "cmd.exe /c echo test > C:\temp\wmic_test.txt"`<br>
-* **Output:**<br>
+* **Log:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/9e61c639-87e1-4984-90c0-44e28a7497a0" />
 
 **POWERSHELL.EXE** 
 * **Command:** `powershell.exe -Command "Get-EventLog security -instanceid 4624"`<br>
-* **Output:**<br>
+* **Log:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/af8d1d84-0a8e-451d-8961-79cfd5817c5b" />
 
 **REGSVR32.EXE** 
 * **Command:** `regsvr32.exe /s /n /u /i:C:\temp\test.sct scrobj.dll`<br>
-* **Output:**<br>
+* **Log:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/18827328-083d-43c5-ae5f-638f60cfbb8e" />
 
 
 **RUNDLL.EXE** 
 * **Command:** `rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe`<br>
-* **Output:**<br>
+* **Log:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/db8f0f26-1eb6-4db4-983d-6da944e6566e" />
 
 
 **MSBUILD** 
 * **Command:** `C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe C:\temp\test.csproj`<br>
-* **Output:**<br>
-<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" />
+* **Logs:**<br>
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" /><br>
+<img width="400" height="250" alt="image" src="https://github.com/user-attachments/assets/3e754842-cc50-467a-b282-88c21a98b487" />
 
 ## Part B: Threat Report
 ### Executive Summary
@@ -277,4 +278,110 @@ Both advisories document the activity of Volt Typhoon, a PRC state-sponsored thr
 13. [msbuild.exe](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#1-certutilexe)
      * MSBuild compiled and executed the inline C# task from `test.csproj`, launching Calculator as the build output. The entire compilation and execution occurred in memory via CodeTaskFactory, no compiled .exe was written to disk. MSBuild is present on any system with the .NET Framework installed, making this technique broadly applicable. Most application allowlisting policies do not inspect `.csproj` file contents, treating them as data files rather than executable content.
 14. [rundll32.exe](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#1-certutilexe)
-     * Calculator launched via `shell32.dll`'s exported `ShellExec_RunDLL` function. rundll32.exe is one of the most frequently appearing process names on any Windows system — legitimately invoked by Control Panel, screensavers, and countless background OS functions so its presence in a process list is not inherently suspicious. The evasion value lies in hiding malicious logic inside a DLL export rather than a standalone executable, allowing an attacker's payload to be delivered as a DLL.
+     * Calculator launched via `shell32.dll`'s exported `ShellExec_RunDLL` function. `rundll32.exe` is one of the most frequently appearing process names on any Windows system. It's legitimately invoked by Control Panel, screensavers, and countless background OS functions so its presence in a process list is not inherently suspicious. The evasion value lies in hiding malicious logic inside a DLL export rather than a standalone executable, allowing an attacker's payload to be delivered as a DLL.
+### Detection Recommendations 
+**Key Event IDs to monitor:**
+| Event ID | Source | What It Catches |
+|-|-|-|
+1 | Sysmon | Process creation: primary LOLBin detection signal 
+3 | Sysmon | Network connections from LOLBins
+7 | Sysmon | DLL image load
+11 | Sysmon | File creation
+4688 | Windows Security | Process creation (requires audit policy enabled)
+4628 | Windows Security | Successful logon
+1102 | Windows Security | Audit log cleared (ALWAYS INVESTIGATE)
+216/325/326/327	| Windows ESENT Application | NTDS.dit access/copy (indicates credential dumping)
+
+[Log examples](https://github.com/jack-brooks/SEC-335/wiki/LOLBins#part-a-detection)
+
+
+**Detection Rules:**
+```
+# LOLBin Detection Script
+# Based on Volt Typhoon TTPs — CISA/NSA (May 2023) and ACSC (Feb 2024)
+# Requires: Sysmon installed with SwiftOnSecurity config
+# Run as: Elevated PowerShell session
+
+function Search-SysmonEvent ($pattern) {
+    Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" |
+    Where-Object { $_.Id -eq 1 -and $_.Message -match $pattern } |
+    Select-Object TimeCreated,
+        @{N="CommandLine";E={($_.Message -split "`n" | Where-Object {$_ -match "CommandLine:"})}} |
+    Format-Table -AutoSize
+}
+
+Write-Host "=== LOLBin Detection Script ===" -ForegroundColor Cyan
+
+# Rule 1: WMIC process call create
+# Volt Typhoon used wmic process call create to invoke ntdsutil and cmd.exe
+# Legitimate WMIC queries don't spawn cmd.exe as a child
+Write-Host "`n[1] WMIC child process spawning..." -ForegroundColor Green
+Search-SysmonEvent "wmic.*process call create"
+
+# Rule 2: PowerShell WebClient download
+# Covers Net.WebClient, DownloadString, DownloadFile, IEX patterns
+# Volt Typhoon used PowerShell to query security logs and exfiltrate data
+Write-Host "`n[2] PowerShell WebClient download..." -ForegroundColor Green
+Search-SysmonEvent "powershell.*(WebClient|DownloadString|DownloadFile|IEX|Invoke-Expression)"
+
+# Rule 3: Regsvr32 Squiblydoo bypass
+# No legitimate admin use case involves regsvr32 invoking scrobj.dll with /i: flag
+Write-Host "`n[3] Regsvr32 scrobj.dll execution..." -ForegroundColor Green
+Search-SysmonEvent "regsvr32.*scrobj"
+
+# Rule 4: MSBuild from suspicious paths
+# Legitimate MSBuild runs from project/VS directories, not temp/public
+Write-Host "`n[4] MSBuild in suspicious path..." -ForegroundColor Green
+Search-SysmonEvent "msbuild.*(temp|public|appdata)"
+
+# Rule 5: Rundll32 spawning shell processes
+# Legitimate rundll32 does not spawn cmd.exe or powershell
+Write-Host "`n[5] Rundll32 spawning child shell..." -ForegroundColor Green
+Search-SysmonEvent "ParentImage.*rundll32.*(cmd\.exe|powershell|calc\.exe)"
+
+# Rule 6: Certutil URL download
+# Certutil -urlcache is almost never used legitimately by end users, even blocked attempts generate a process creation event worth logging
+Write-Host "`n[6] Certutil download attempt..." -ForegroundColor Green
+Search-SysmonEvent "certutil.*urlcache"
+
+# Rule 7: Cmdkey credential enumeration
+# Routine users do not query Windows Credential Manager from the command line
+# Any cmdkey /list execution outside of known admin scripts warrants investigation
+Write-Host "`n[7] Cmdkey credential store query..." -ForegroundColor Green
+Search-SysmonEvent "cmdkey.*/list"
+
+# Rule 8: NTDS.dit access via ESENT logs
+# Any NTDS.dit access outside normal DC replication is critical
+Write-Host "`n[8] NTDS.dit access (ESENT logs)..." -ForegroundColor Green
+Get-WinEvent -LogName "Application" -ErrorAction SilentlyContinue |
+    Where-Object { $_.ProviderName -eq "ESENT" -and $_.Id -in @(216,325,326,327) -and $_.Message -match "ntds.dit" } |
+    Select-Object TimeCreated, Id, Message |
+    Format-Table -AutoSize
+
+Write-Host "`n=== Scan Complete ===" -ForegroundColor Cyan
+```
+
+### Mitigation Recommendations
+**Application allow-listing:**
+* Enable Windows Defender Application Control (WDAC) with rules that restrict regsvr32.exe, mshta.exe, msbuild.exe, and rundll32.exe to known-good arguments and parent processes.
+* Block certutil.exe from making outbound network connections via firewall application rules; its certificate-management functions do not require arbitrary URL access.
+* Restrict wmic.exe use to explicitly authorized admin accounts.
+
+**Logging Configuration:**
+* Enable Audit Process Creation with command-line logging via Group Policy: `Computer Configuration → Windows Settings → Security Settings → Advanced Audit Policy → Detailed Tracking → Audit Process Creation → Success.`
+* Enable PowerShell Script Block Logging and Module Logging via Group Policy: `Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell.`
+* Deploy Sysmon with the SwiftOnSecurity or equivalent configuration on all endpoints — default Windows audit policy does not capture command-line arguments for Event ID 4688, making Sysmon's Event ID 1 significantly more valuable.
+*Forward all Sysmon and Windows Security logs to a centralized SIEM. The ACSC advisory notes Volt Typhoon cleared logs on compromised hosts — centralized logging preserves evidence even after a local clear event.
+**Group Policy Settings:**
+|Setting | Path | Recommended Value |
+|-|-|-|
+Command-line process auditing | Detailed Tracking → Audit Process Creation | Enabled
+PowerShell Script Block Logging	| Admin Templates → PowerShell | Enabled
+Restrict WMIC access | WDAC policy | Limit to admin accounts
+Disable WDigest authentication | HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest | UseLogonCredential = 0
+Protected Users security group | Active Directory | Add all privileged accounts
+Audit log cleared (Event 1102) | SIEM alert rule | Alert on every occurrence
+
+**Credential Hardening:**
+* Do not store credentials on edge appliances or in plaintext anywhere on the network — Volt Typhoon specifically targeted insecurely stored domain admin credentials on perimeter devices.
+* Monitor for ntdsutil.exe process creation on domain controllers — any legitimate use is rare and should be pre-approved; any unexpected execution should be treated as a critical incident.
