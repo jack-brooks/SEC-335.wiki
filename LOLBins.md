@@ -1,5 +1,5 @@
 - [[Home]]
-## Task 1: LOLBin Identification and Documentation
+# Task 1: LOLBin Identification and Documentation
 **Objective:** Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
 
 | Binary | Legitimate Purpose | Abuse Method | MITRE ATT&CK ID |
@@ -28,7 +28,7 @@ Why do state-sponsored actors prefer LOLBins over custom malware?<br>
 What is the "living off the land" naming convention based on?<br>
 * You are only using resources already available on a machine instead of downloading malware or sending a payload
 
-## Task 2: Discovery and Reconnaissance LOLBin Execution 
+# Task 2: Discovery and Reconnaissance LOLBin Execution 
 **Objective:** Execute LOLBins used for system discovery and reconnaissance. Capture output and explain what each reveals to an attacker.<br>
 ### 1. systeminfo 
 **Run:** `systeminfo`<br>
@@ -90,7 +90,7 @@ This tells an attacker that this account has previously authenticated to a remot
 **Why might a threat actor use wmic.exe instead of PowerShell for system queries?<br>**
 * More detection rules are turned towards powershell and wmic leaves less evidence of use.<br>
 
-## Task 3: Execution, Download, and Defense Evasion LOLBin Execution
+# Task 3: Execution, Download, and Defense Evasion LOLBin Execution
 **Objective:** Execute LOLBins used for file download, code execution, and defense evasion. Capture output and explain how each technique evades detection.<br>
 
 ## 1. certutil.exe
@@ -205,8 +205,8 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 * It's constantly invoked by Control Panel applets and background OS functions
 * It executes a function inside an existing DLL rather than launching a standalone .exe, the actual logic never needs its own executable file
 
-## Task 4: LOLBin Detection and Threat Report
-### Part A: Detection
+# Task 4: LOLBin Detection and Threat Report
+## Part A: Detection
 **WMIC.EXE** 
 * **Command:** `wmic process call create "cmd.exe /c echo test > C:\temp\wmic_test.txt"`<br>
 * **Output:**<br>
@@ -234,5 +234,14 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 * **Output:**<br>
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" />
 
-### Part B: Report
-[[LOLBin Threat Report]]
+## Part B: Threat Report
+### Executive Summary
+Living Off the Land Binaries (LOLBins) are legitimate, pre-installed operating system utilities that threat actors repurpose for malicious activity including reconnaissance, lateral movement, credential theft, and defense evasion. Because these binaries are signed by Microsoft and present on virtually every Windows host, they bypass application allowlisting controls, evade signature-based antivirus detection, and blend in with normal administrative activity which makes them significantly harder to detect than traditional malware.
+
+This report documents the hands-on analysis of 14 LOLBins sourced from two authoritative government advisories:
+* CISA/NSA/FBI Joint Advisory — People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection (May 2023)
+* ACSC Advisory — PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure (February 2024)
+
+Both advisories document the activity of Volt Typhoon, a PRC state-sponsored threat actor that has compromised U.S. critical infrastructure including Communications, Energy, Transportation, and Water sectors using exclusively LOLBin-based tradecraft. The ACSC advisory assessed with high confidence that Volt Typhoon maintained persistent access to some victim environments for at least five years without detection, a capability directly enabled by their LOTL approach.
+
+### LOLBin Documentation
