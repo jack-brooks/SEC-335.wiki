@@ -235,4 +235,4 @@ rundll32.exe shell32.dll,ShellExec_RunDLL calc.exe
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/d4eca82c-0f60-4445-ad0a-baa5c29523f5" />
 
 ### Part B: Report
-[[LOLBin Threat Report]
+[[LOLBin Threat Report]]
