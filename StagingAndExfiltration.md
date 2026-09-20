@@ -124,6 +124,48 @@ systeminfo > C:\temp\12_system_info.txt
 * **Gathers:** Lists other computers in the domain, and shared resources (SMB shares) on a specific host
 * **Attacker value:** Identifies other machines to pivot to and shared folders that may contain credentials, scripts, or sensitive data. Basic lateral movement reconnaissance
 
+## Compressing and archiving
+**Prerequisite:** run `mkdir C:\temp\archives`
+***
+
+### 7-zip
+* **Command:** `"C:\Program Files\7-zip\7z.exe" a -tzip C:\temp\archives\enum_output_7z.zip C:\temp\*.txt`
+
+### tar 
+* **Command:** `tar -czvf C:\temp\archives\enum_output.tar.gz -C C:\temp *.txt`
+
+### Compress-Archive
+* **Command:** `Compress-Archive -Path C:\temp\*.txt -DestinationPath C:\temp\archives\enum_output_pscompress.zip`
+
+### makecab
+**Create a `.ddf` file to compress all the files together instead of doing each one individually:**
+```
+; enum.ddf
+.OPTION EXPLICIT
+.Set CabinetNameTemplate=enum_output.cab
+.Set DiskDirectoryTemplate=C:\temp\archives
+.Set CompressionType=MSZIP
+.Set Cabinet=on
+.Set MaxDiskSize=0
+C:\temp\01_groups_and_privileges.txt
+C:\temp\02_running_processes.txt
+C:\temp\03_net_connections.txt
+C:\temp\04_running_services.txt
+C:\temp\05_local_users.txt
+C:\temp\06_local_groups.txt
+C:\temp\07_admins.txt
+C:\temp\08_net_configurations.txt
+C:\temp\09_firewall_policies.txt
+C:\temp\10_arp_table.txt
+C:\temp\11_smb_sessions.txt
+C:\temp\12_system_info.txt
+```
+- Save this file as `enum.ddf`
+- run `makecab /f C:\temp\enum.ddf`
+
+### All archives
+
+
 # Task 2: Exfiltration via C2 Channel
 
 # Task 3: Archive Decompression and Verification
