@@ -164,6 +164,7 @@ C:\temp\12_system_info.txt
 - run `makecab /f C:\temp\enum.ddf`
 
 ### All archives
+<img width="500" height="130" alt="image" src="https://github.com/user-attachments/assets/cbd6af17-8d1a-4f30-b488-08802be608b6" />
 
 
 # Task 2: Exfiltration via C2 Channel
