@@ -6,7 +6,7 @@
 1 | `whoami /all` | Current user, groups, and privileges
 2 | `tasklist /v` | Running processes
 3 | `netstat -ano` | Open network sockets and connections
-4 | `sc query` | Running services
+4 | `sc.exe query` | Running services
 5 | `net user` | All local user accounts
 6 | `net localgroup` | All local groups
 7 | `net localgroup Administrators` | Users in the Administrators group
@@ -31,6 +31,72 @@ arp -a > C:\temp\10_arp_table.txt
 net session > C:\temp\11_smb_sessions.txt
 systeminfo > C:\temp\12_system_info.txt
 ```
+
+
+`C:\temp` after executing `EnumerationScript.ps1`<br>
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/281387e9-5884-4c63-8459-731673b6263e" /><br>
+***
+
+### Command 1: Current user, groups, and privileges
+`whoami /all > C:\temp\01_groups_and_privileges.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/e5fa7cbe-966d-4ce9-bfe4-cc753921cca6" />
+<br>
+
+### Command 2: Running processes
+`tasklist /v > C:\temp\02_running_processes.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/a7b56c40-dcfe-48cf-9746-a3720f588c99" />
+<br>
+
+### Command 3: Open network sockets and connections
+`netstat -ano > C:\temp\03_net_connections.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/e1c1a651-27ec-4858-a5cc-b5b8b537c88a" />
+<br>
+
+### Command 4: Running services
+`sc query > C:\temp\04_running_services.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/0607ae35-cf63-46ea-bde5-7093facf6ea6" />
+<br>
+
+### Command 5: All local user accounts
+`net user > C:\temp\05_local_users.txt`<br>
+<img width="450" height="115" alt="image" src="https://github.com/user-attachments/assets/faded63a-fd01-42f0-92b8-f9f41cd59083" />
+<br>
+
+### Command 6: All local groups
+`net localgroup > C:\temp\06_local_groups.txt`<br>
+<img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/0975da67-8f1c-4209-9a63-7c27582d2558" />
+<br>
+
+### Command 7: Administrators group
+`net localgroup Administrators > C:\temp\07_admins.txt`<br>
+<img width="450" height="130" alt="image" src="https://github.com/user-attachments/assets/78dd438e-7650-4cb6-8220-881c348c02a3" />
+<br>
+
+### Command 8: Network configuration (IP, gateway, DNS)
+`ipconfig /all > C:\temp\08_net_configurations.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/55e3b266-7479-4d52-b141-7cb4205c9e9c" />
+<br>
+
+### Command 9: Firewall policies
+`netsh advfirewall firewall show rule name=all > C:\temp\09_firewall_policies.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/58233de1-1503-4fc6-888a-ab04ab254d35" />
+<br>
+
+### Command 10: ARP table
+`arp -a > C:\temp\10_arp_table.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/0a75099d-7efd-4770-b879-408a890644dc" />
+<br>
+
+### Command 11: SMB sessions
+`net session > C:\temp\11_smb_sessions.txt`<br>
+<img width="338" height="85" alt="image" src="https://github.com/user-attachments/assets/0a32bdc8-ecc3-4a52-b207-b8c55b1206d3" />
+<br>
+
+### Command 12: Systeminformation
+`systeminfo > C:\temp\12_system_info.txt`<br>
+<img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/72670078-9039-4f90-8c81-4624ee07e48b" />
+<br>
+
 # Task 2: Exfiltration via C2 Channel
 
 # Task 3: Archive Decompression and Verification
