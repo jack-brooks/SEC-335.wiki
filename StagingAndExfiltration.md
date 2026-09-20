@@ -97,6 +97,33 @@ systeminfo > C:\temp\12_system_info.txt
 <img width="450" height="380" alt="image" src="https://github.com/user-attachments/assets/72670078-9039-4f90-8c81-4624ee07e48b" />
 <br>
 
+### Additional LOLBins
+
+1. wmic.exe
+* **Command:** `wmic qfe list brief`
+* **Gathers:** Lists installed Windows updates/patches
+* **Attacker value:** Reveals unpatched vulnerabilities. An attacker will cross-references missing KBs against known CVEs to pick a local privilege-escalation exploit that will actually work on this specific host.
+
+2. wmic.exe
+* **Command:** `wmic product get name,version`
+* **Gathers:** Enumerates installed third-party software and versions.
+* **Attacker value:** Identifies vulnerable or misconfigured applications (outdated agents, unpatched software, custom line-of-business apps) that offer an easier foothold than attacking Windows itself, and helps fingerprint the environment.
+
+3. driverquery
+* **Command:** driverquery /v /fo list
+* **Gathers:** Lists all installed kernel drivers, their versions, and signing status
+* **Attacker value:** Outdated or vulnerable drivers are a common vector for kernel-level privilege escalation or EDR/AV bypass. This also indirectly reveals what security tooling is loaded (driver names for EDR/AV kernel components), letting an attacker plan evasion.
+
+4. schtasks
+* **Command:** schtasks /query /fo LIST /v
+* **Gathers:** Full detail on all scheduled tasks (name, run-as account, trigger, action, last/next run time)
+* **Attacker value:** Scheduled tasks often run with elevated or service-account privileges; an attacker looks for a task they can hijack (weak file/permissions on the target executable) for privilege escalation or for a stealthy persistence slot that blends in with legitimate admin activity.
+
+5. net.exe
+* **Command:** net view /domain
+* **Gathers:** Lists other computers in the domain, and shared resources (SMB shares) on a specific host
+* **Attacker value:** Identifies other machines to pivot to and shared folders that may contain credentials, scripts, or sensitive data. Basic lateral movement reconnaissance
+
 # Task 2: Exfiltration via C2 Channel
 
 # Task 3: Archive Decompression and Verification
