@@ -1,3 +1,4 @@
+- [[Home]]
 # Task 1: Enumeration
 
 ### Enumeration Commands
