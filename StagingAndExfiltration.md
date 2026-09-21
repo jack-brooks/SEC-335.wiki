@@ -223,12 +223,12 @@ Screenshot of extracted archives:<br>
 sudo apt install p7zip-full -y
 sudo apt install cabextract -y
 ```
-1. Make destination folders:
+### Make destination folders:
 ```
 mkdir -p ~/Desktop/tar_output ~/Desktop/7z_output ~/Desktop/pscompress_output ~/Desktop/cab_output
 ```
 
-2. Decompress archives on Kali:
+### Decompress archives on Kali:
 ```
 cd ~/Desktop
 unzip enum_out_7z.zip -d ~/Desktop/7z_output/
@@ -237,7 +237,7 @@ cabextract enum_output.cab -d ~/Desktop/cab_output/
 tar -xzvf enum_out.tar.gz -C ~/Desktop/tar_output/
 ```
 
-3. Video showing decompression and intact files:
+### Video showing decompression and intact files:
 
 https://github.com/user-attachments/assets/e086b57d-f137-43eb-98a9-56611279a4f2
 
