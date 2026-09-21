@@ -239,8 +239,7 @@ tar -xzvf enum_out.tar.gz -C ~/Desktop/tar_output/
 
 3. Video showing decompression and intact files:
 
-https://github.com/user-attachments/assets/9d7fc5ff-30fd-4c10-b8d4-b891d162bd8c
-
+https://github.com/user-attachments/assets/e086b57d-f137-43eb-98a9-56611279a4f2
 
 # Task 4: Non-Standard Protocol Exfiltration
 
