@@ -258,7 +258,7 @@ tar -xzvf enum_out.tar.gz -C /home/champuser/Desktop/tar_output/
 ## SMTP
 ### Attackers use SMTP as a vehicle to exfiltrate data that has already been collected, or as an initial access vector to drop malware that will later steal files.
 
-Install and start a SMTP server:
+Install an SMTP server:
 ```
 sudo apt install python3-aiosmtpd -y
 ```
@@ -290,6 +290,8 @@ controller.start()
 print(f"SMTP server running, saving to {SAVE_DIR}")
 input("Press Enter to stop...\n")
 controller.stop()
+```
+**Then run:**
 ```
 python3 /home/champuser/Desktop/smtp_receiver.py
 ```
