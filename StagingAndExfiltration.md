@@ -289,8 +289,7 @@ controller = Controller(AttachmentHandler(), hostname='0.0.0.0', port=25)
 controller.start()
 print(f"SMTP server running, saving to {SAVE_DIR}")
 input("Press Enter to stop...\n")
-controller.stop()```
-Then run
+controller.stop()
 ```
 python3 /home/champuser/Desktop/smtp_receiver.py
 ```
