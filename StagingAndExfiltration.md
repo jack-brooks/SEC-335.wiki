@@ -269,7 +269,7 @@ from aiosmtpd.controller import Controller
 from email import message_from_bytes
 import os
 
-SAVE_DIR = "/home/kali/Desktop/smtp_exfil/"
+SAVE_DIR = "/home/champuser/Desktop/smtp_exfil/"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 class AttachmentHandler:
