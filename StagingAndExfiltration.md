@@ -303,7 +303,9 @@ Send-MailMessage -From "champuser@lab.local" -To "kali@lab.local" -Subject "Exfi
 ```
 
 ### Demo Video
-* In the process of
+https://github.com/user-attachments/assets/b9b0166b-8c7a-4b0a-a7c3-7a6707996bea
+
+
 
 ## HTTP
 ### Attackers use POST requests, which are built to send data from a client to a server, to upload large chunks of stolen files or compressed archives to an external C2 server.
