@@ -217,7 +217,7 @@ download -r C:\\temp\\archives /home/champuser/Desktop/
 ```
 ls -la ~/Desktop/
 ```
-Screenshot of extracted archives:<br>
+Screenshot of downloaded archives:<br>
 <img width="355" height="74" alt="{5B7FE46C-D40D-483B-8ED1-6160B94A3ECA}" src="https://github.com/user-attachments/assets/14c73a8c-c17f-49ae-a43b-84152b06b7b3" />
 
 # Task 3: Archive Decompression and Verification
