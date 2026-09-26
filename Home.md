@@ -2,3 +2,4 @@
 - [[Windows Local Privilege Escalation]]
 - [[LOLBins]]
 - [[StagingAndExfiltration]]
+- [[InitialAccessAndExecution]]
