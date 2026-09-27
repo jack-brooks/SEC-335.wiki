@@ -106,7 +106,7 @@ WScript.Shell execution | Command and Scripting Interpreter | T1059
 Writing to Documents folder | Hide Artifacts | T1564
 
 ### Why is the "AutoOpen" macro name significant? 
-* `AutoOpen` is a reserved VBA macro name that Microsoft Word recognizes and executes automatically when a document is opened — no user interaction required beyond opening the file.
+* `AutoOpen` is a reserved VBA macro name that Microsoft Word recognizes and executes automatically when a document is opened
 ### What defensive measures can organizations implement to block macro-based attacks?
 * Disable macros by default via Group Policy (Most effective) - Microsoft provides GPO settings to block all macros, allow only digitally signed macros, or disable macros without notification.
 * Attack Surface Reduction (ASR) rules - Windows Defender ASR has specific rules that block Office applications from creating child processes, making executable content, and injecting into other processes
