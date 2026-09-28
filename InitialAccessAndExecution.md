@@ -230,7 +230,7 @@ show options
 exploit
 ```
 * **Note:** Port 8443 is a common HTTPS alternate port.
-* One the session is established you can run the commands
+* Once the session is established you can run the commands
 
 ## DEMO VIDEO: Enumeration
 
