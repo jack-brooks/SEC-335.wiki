@@ -173,7 +173,16 @@ Verify that:
 * PuTTy works
 * Meterpreter session established
 
-## VIDEO DEMO: Payload embedment and execution
+## VIDEO DEMO: Backdoor execution
+
+https://github.com/user-attachments/assets/e9a83d13-dd46-433c-84cf-1203329f762c
+
+
+### Notes
+* I had an issue where I could not delete a corrupted backdoored PuTTY and ending the meterpreter session Kali did not help so I had to end the connection on the Windows side with this command:
+```
+Get-Process | Where-Object {$_.Path -like "*putty_bd*"} | Stop-Process -Force
+```
 
 ## Tech Journal Submission #2
 
