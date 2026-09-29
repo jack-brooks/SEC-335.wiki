@@ -237,6 +237,8 @@ exploit
 
 ## DEMO VIDEO: Enumeration
 
+https://github.com/user-attachments/assets/0bd235fb-9f3d-4872-a16f-9fc6a9f4bbb0
+
 
 ## Enumeration Commands
 
