@@ -278,5 +278,18 @@ https://github.com/user-attachments/assets/0bd235fb-9f3d-4872-a16f-9fc6a9f4bbb0
 * **Reveals:** The full routing table including all network routes, interfaces and gateways. Reveals additional subnets the machine can reach that weren't visible in ipconfig, identifying potential pivot targets on isolated network segments.
 * **MITRE ATT&CK ID:** T1016 — System Network Configuration Discovery
 
+## Questions to answer
+1. Why use `reverse_https` instead of `reverse_tcp`?
+* `reverse_https` encrypts all traffic between the compromised machine and the C2 server using SSL/TLS, making the payload's network traffic look identical to normal HTTPS web browsing traffic. Network defenders and IDS/IPS systems inspecting traffic can't read the contents of the session. `reverse_tcp` sends everything in plaintext on a non-standard port, making it trivially easy for a network monitor to capture and read the Meterpreter communication stream, and far more likely to trigger firewall rules or IDS signatures.
+
+2. Why is using a non-default port important for operational security? 
+* Port 4444 is Metasploit's default LPORT and is one of the first things IDS signatures and firewall rules look for — any competent security team has alerts specifically watching for outbound connections to port 4444. Using a non-default port like 8443 blends the callback traffic into ports that are commonly used for legitimate services, making it significantly harder for automated detection systems to flag the connection.
+
+3. Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why? 
+* arp revealed the most valuable lateral movement information because it passively maps every other live host the compromised machine has recently communicated with — without sending a single new packet that could trigger IDS detection.
+
+4. How does the getuid output confirm the stolen credential attack was successful?
+* `getuid` returning `NT AUTHORITY\SYSTEM` confirms that the credentials provided to PSExec were valid and accepted by the target machine's SMB service, and that PSExec successfully leveraged those credentials to create and execute a service on the remote machine under the SYSTEM
+
 # Task 4: RDP as Initial Access 
 * **Objective:** Enable Remote Desktop Protocol on the target system and establish a graphical remote session using compromised credentials, demonstrating how attackers use RDP for hands-on-keyboard access and lateral movement.
