@@ -293,3 +293,29 @@ https://github.com/user-attachments/assets/0bd235fb-9f3d-4872-a16f-9fc6a9f4bbb0
 
 # Task 4: RDP as Initial Access 
 * **Objective:** Enable Remote Desktop Protocol on the target system and establish a graphical remote session using compromised credentials, demonstrating how attackers use RDP for hands-on-keyboard access and lateral movement.
+On Windows in an elevated Powershell:
+```
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
+Verify RDP is listening:
+```
+netstat -an | findstr 3389
+
+# Expected output:
+TCP    0.0.0.0:3389    0.0.0.0:0    LISTENING
+```
+Connect from Kali:
+```
+xfreerdp3 /u:champuser /p:[password] /v:10.0.17.56 /port:3389 /dynamic-resolution
+```
+Flags to know:
+- /u: — username
+- /p: — password
+- /v: — target IP
+- /dynamic-resolution — allows window resizing
+
+You should now have access to the windows machine!
+
+## VIDEO DEMO: Remote Desktop
+
