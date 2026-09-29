@@ -296,6 +296,7 @@ https://github.com/user-attachments/assets/0bd235fb-9f3d-4872-a16f-9fc6a9f4bbb0
 On Windows in an elevated Powershell:
 ```
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
 Verify RDP is listening:
@@ -307,7 +308,7 @@ TCP    0.0.0.0:3389    0.0.0.0:0    LISTENING
 ```
 Connect from Kali:
 ```
-xfreerdp3 /u:champuser /p:[password] /v:10.0.17.56 /port:3389 /dynamic-resolution
+xfreerdp3 /u:champuser /p:[password] /v:10.0.17.56:3389 /dynamic-resolution /cert:ignore 
 ```
 Flags to know:
 - /u: — username
@@ -318,4 +319,37 @@ Flags to know:
 You should now have access to the windows machine!
 
 ## VIDEO DEMO: Remote Desktop
+https://github.com/user-attachments/assets/f72a3de0-c471-40c4-875e-87d745c61f54
 
+* **Note:** Somethinng about the default password was messing with my syntax so I just changed it on Windows. Otherwise, I could have used `/from-stdin` if I didn't want to/could not change the password.
+
+### How RDP is used by threat actors
+RDP is one of the most commonly abused protocols for initial access. Attackers scan the internet for systems with port 3389 exposed, then either brute-force weak credentials, use previously stolen credentials, or exploit RDP vulnerabilities directly. After gaining a foothold on one machine, attackers use RDP to move laterally across the network by leveraging harvested credentials to authenticate to other machines. RDP is particularly valuable for lateral movement because it provides a full desktop environment, blends in with legitimate administrator activity, and is allowed through most internal firewalls since IT teams use it for remote management. Threat actors frequently enable RDP on compromised machines as a persistent backdoor even if their initial malware payload is discovered and removed, RDP with a backdoor account provides continued access that looks like legitimate remote administration traffic.
+
+### MITRE ATT&CK IDs
+Step | Technique | ID
+|-|-|-|
+RDP for initial access | External Remote Services | T1133
+RDP for lateral movement | Remote Services: Remote Desktop Protocol | T1021.001 
+Enable RDP via registry | Modify Registry | T1112
+
+### Questions to Answer
+1. How does an RDP session differ from a Meterpreter session in terms of attacker capabilities?
+* An RDP session gives the attacker a full interactive graphical desktop while Meterpreter is a command-line based post-exploitation framework that operates entirely in memory.
+
+2. Why is RDP a preferred method for attackers who want to interact with a graphical environment? 
+* RDP is built into every version of Windows by default, requires no additional tools to enable, and produces traffic that looks identical to legitimate remote administrator activity. It gives attackers access to GUI-only applications like internal web portals, database management tools, and custom business software that can't be interacted with from a command line.
+
+3. What network monitoring indicators would suggest unauthorized RDP access?
+* RDP connections from unusual source IPs 
+* RDP connections at unusual hours 
+* First-time RDP connections between machines that have never communicated via RDP before 
+* Large data transfers during or after RDP sessions 
+* RDP connections originating from non-admin workstations
+
+4. How can organizations restrict RDP access to reduce the attack surface?
+* Disable RDP entirely on machines that don't need it 
+* Restrict RDP access with firewall rules
+* Require Multi-Factor Authentication for RDP 
+* Enable Network Level Authentication (NLA) 
+* Change RDP from the default port 3389 
