@@ -3,3 +3,4 @@
 - [[LOLBins]]
 - [[StagingAndExfiltration]]
 - [[InitialAccessAndExecution]]
+- [[FirstCampaign]]
