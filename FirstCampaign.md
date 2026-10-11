@@ -89,6 +89,70 @@ Connection | Shows C2 and target info: `LHOST:LPORT → target IP:ephemeral port
 `getuid` confirms the session is running as champuser, not SYSTEM or Administrator
 
 # Phase 2: Host Enumeration and Data Staging
+## Module Execution
+### Sysinfo
+* Run: `sysinfo`
+* Information given: OS version, architecture, hostname, domain, logged-in user
+* Screenshot 
+<img width="434" height="133" alt="{6A21D628-D767-4628-AFB0-CA2476AFDB82}" src="https://github.com/user-attachments/assets/b3c51ca1-e3a8-4f10-826d-769a2f78a0f5" />
+ 
+
+### Getprivs
+* Run: `getprivs`
+* Information given: Tells an attacker which privilege escalation techniques are available and whether token impersonation attacks are possible.
+* Screenshot 
+<img width="252" height="194" alt="{89A2F22F-0D59-421E-888C-0F1F0FD2D2E9}" src="https://github.com/user-attachments/assets/fa559d1d-5997-4a94-9458-809001c2171c" />
+
+
+### Arp
+* Run: `arp`
+* Information given: ARP cache revealing other live hosts on the network for lateral movement
+* Screenshot 
+<img width="650" height="199" alt="{CA9CCBB0-A11D-4325-8D0E-13557C91491C}" src="https://github.com/user-attachments/assets/e243bfe9-5dfe-4d2f-8722-72c191c98a98" />
+
+
+### Idletime
+* Run: `idletime`
+* Information given: How long the user has been idle. This gives more operational awareness
+* Screenshot 
+<img width="256" height="41" alt="{3F8C37B7-8B4A-4D43-8520-DA4E6594D044}" src="https://github.com/user-attachments/assets/32cb9c71-df99-45e8-a332-72ee0b2ee1e5" />
+
+
+### Netstat
+* Run: `netstat -an`
+* Information given: Active connections, listening ports, and communicating hosts
+* Screenshot 
+<img width="710" height="209" alt="{81D0F12C-CEE0-44BF-8D59-1D2041CDEE50}" src="https://github.com/user-attachments/assets/6f32ad1f-25f4-4f33-bb8a-329691a5d981" />
+
+## Custom Script Deployment
+Copy this script into notepad then save it as `EnumScript.ps1`
+```
+whoami /all > C:\temp\01_user_groups_privileges.txt 2>&1
+
+tasklist > C:\temp\02_running_processes.txt 2>&1
+
+netstat -ano > C:\temp\03_network_connections.txt 2>&1
+
+sc.exe query > C:\temp\04_running_services.txt 2>&1
+
+net.exe user > C:\temp\05_local_users.txt 2>&1
+
+net.exe localgroup > C:\temp\06_local_groups.txt 2>&1
+
+net.exe localgroup Administrators > C:\temp\07_administrators.txt 2>&1
+
+ipconfig /all > C:\temp\08_network_configuration.txt 2>&1
+
+netsh advfirewall show allprofiles > C:\temp\09_firewall_policies.txt 2>&1
+
+arp -a > C:\temp\10_arp_table.txt 2>&1
+
+net.exe session > C:\temp\11_smb_sessions.txt 2>&1
+
+systeminfo > C:\temp\12_system_information.txt 2>&1
+```
+
+
 # Phase 3: Non-Standard Exfiltration
 # Phase 4: Local Privilege Escalation
 # Phase 5: Log Analysis and Detection Evasion Review
