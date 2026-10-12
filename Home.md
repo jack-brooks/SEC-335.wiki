@@ -4,3 +4,4 @@
 - [[StagingAndExfiltration]]
 - [[InitialAccessAndExecution]]
 - [[FirstCampaign]]
+- [[LinuxPRIVESC]]
