@@ -386,7 +386,7 @@ Output:<br>
 
 ## Improvements
 ### Detection Logic
-* **Parent-child process relationship monitoring** — alert when known LOLBins are spawned by unusual parent processes (e.g. `msiexec.exe` spawned by anything other than `explorer.exe` or `services.exe`)
+* Alert when known LOLBins are spawned by unusual parent processes (e.g. `msiexec.exe` spawned by anything other than `explorer.exe` or `services.exe`).
 
 ## TTPs
 * Renaming rat1.exe to a legitimate-sounding Windows process name such as RuntimeBroker.exe or SearchIndexer.exe 
