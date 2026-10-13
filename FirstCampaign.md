@@ -389,5 +389,5 @@ Output:<br>
 * Alert when known LOLBins are spawned by unusual parent processes (e.g. `msiexec.exe` spawned by anything other than `explorer.exe` or `services.exe`).
 
 ## TTPs
-* Renaming rat1.exe to a legitimate-sounding Windows process name such as RuntimeBroker.exe or SearchIndexer.exe 
+* Renaming rat1.exe to a legitimate-sounding Windows process name such as `RuntimeBroker.exe` or `SearchIndexer.exe`
 * Hosting on a domain name rather than the raw Kali IP address.
