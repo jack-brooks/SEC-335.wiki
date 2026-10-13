@@ -126,7 +126,7 @@ Connection | Shows C2 and target info: `LHOST:LPORT → target IP:ephemeral port
 <img width="710" height="209" alt="{81D0F12C-CEE0-44BF-8D59-1D2041CDEE50}" src="https://github.com/user-attachments/assets/6f32ad1f-25f4-4f33-bb8a-329691a5d981" />
 
 ## Custom Script Deployment
-Copy this script into notepad then save it as `EnumScript.ps1`
+Copy this script into notepad then save it as `EnumerationScript.ps1`
 ```
 whoami /all > C:\temp\enum_out\01_user_groups_privileges.txt 2>&1
 
