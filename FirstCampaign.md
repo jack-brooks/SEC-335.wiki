@@ -372,17 +372,17 @@ Output:<br>
 | 2026-10-11T22:03 | vssadmin.exe | cmd.exe | `vssadmin list shadows` | Phase 4 | 
 
 ### High Likelihood
-* curl.exe - The curl command line contains two major indicators that standard enterprise detection rules would flag immediately: an executable being downloaded from a raw IP address rather than a domain name, and the destination being a user-writable Desktop path rather than a legitimate software installation directory.
-* rat.exe - The execution of rat1.exe presents multiple high-confidence detection indicators. The binary has no file version metadata, no digital signature, and no company or product information, all fields that legitimate software always populates.
-* net.exe - The net use command mapping a share to an external IP address using explicit credentials on the command line is a strong indicator of lateral movement or exfiltration activity.
+* **curl.exe** - The curl command line contains two major indicators that standard enterprise detection rules would flag immediately: an executable being downloaded from a raw IP address rather than a domain name, and the destination being a user-writable Desktop path rather than a legitimate software installation directory.
+* **rat.exe** - The execution of rat1.exe presents multiple high-confidence detection indicators. The binary has no file version metadata, no digital signature, and no company or product information, all fields that legitimate software always populates.
+* **net.exe** - The net use command mapping a share to an external IP address using explicit credentials on the command line is a strong indicator of lateral movement or exfiltration activity.
 
 ### Medium Likelihood
-* wmic.exe - The `wmic shadowcopy call create` command is a known defense evasion and impact technique frequently used by ransomware and APT actors. The command pattern is well documented in threat intelligence.
-* powershell.exe - The PowerShell `Compress-Archive` command is a legitimate Windows built-in cmdlet used regularly by administrators and users, making it significantly harder to detect than the Phase 1 events. However the specific pattern of compressing files from `C:\temp\enum_out\*` into a staged archive is consistent with data staging behavior prior to exfiltration.
+* **wmic.exe** - The `wmic shadowcopy call create` command is a known defense evasion and impact technique frequently used by ransomware and APT actors. The command pattern is well documented in threat intelligence.
+* **powershell.exe** - The PowerShell `Compress-Archive` command is a legitimate Windows built-in cmdlet used regularly by administrators and users, making it significantly harder to detect than the Phase 1 events. However the specific pattern of compressing files from `C:\temp\enum_out\*` into a staged archive is consistent with data staging behavior prior to exfiltration.
 
 ### Low Likelihood
-* LOLBins - Signed Microsoft tools that appears in normal Windows environments daily. Standard signature-based antivirus solutions will never flag these binaries as malicious since they are trusted system components. Detection requires behavioral analysis
-* vssadmin - The `vssadmin list shadows` command is a read-only enumeration of existing shadow copies and is significantly less suspicious than creation or deletion commands. System administrators routinely run this command for backup verification purposes.
+* **LOLBins** - Signed Microsoft tools that appears in normal Windows environments daily. Standard signature-based antivirus solutions will never flag these binaries as malicious since they are trusted system components. Detection requires behavioral analysis
+* **vssadmin** - The `vssadmin list shadows` command is a read-only enumeration of existing shadow copies and is significantly less suspicious than creation or deletion commands. System administrators routinely run this command for backup verification purposes.
 
 ## Improvements
 ### Detection Logic
