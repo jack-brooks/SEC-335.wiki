@@ -1,4 +1,5 @@
-### Executive Summary
+## Executive Summary
+This report documents a simulated adversarial campaign against a Windows 10 target across five phases, demonstrating a complete attack lifecycle from initial access through privilege escalation and log analysis. Initial access was achieved by simulating a darknet credential breach and deploying a Meterpreter HTTPS reverse shell. Host enumeration was performed using Meterpreter modules and a custom PowerShell script, with collected data exfiltrated to the C2 server over SMB. Privilege escalation from champuser to NT AUTHORITY\SYSTEM was achieved by exploiting the AlwaysInstallElevated policy misconfiguration, with SYSTEM access verified by creating a Volume Shadow Copy and dumping local account NTLM hashes using Impacket’s secretsdump. Sysmon log analysis revealed that initial payload delivery was the most detectable phase while SMB exfiltration represented the lowest detection risk across the campaign.
 
 # Phase 0: Rat Development
 * Create 2 RATs using msfvenom's reverse https:
