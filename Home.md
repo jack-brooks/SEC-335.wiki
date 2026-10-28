@@ -5,3 +5,4 @@
 - [[InitialAccessAndExecution]]
 - [[FirstCampaign]]
 - [[LinuxPRIVESC]]
+- [[Linux Enumeration]]
