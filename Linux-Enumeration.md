@@ -97,3 +97,120 @@ Command: `uname -a; hostnamectl`<br>
 What it does: Prints kernel, architecture, OS, and machine identity. <br>
 Reveals: OS/kernel version to match against known exploits; hostname for context. <br>
 MITRE: T1082  <br>
+
+## Commands to Discover
+### 13. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 14. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 15. 
+
+### 16. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 17. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 18. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 19.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 20.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 21.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 22.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 23.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 24.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 25.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 26.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 27. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 28. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 29.
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 30. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 31. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
+
+### 32. 
+Command: <br>
+What it does: <br>
+Reveals: <br>
+MITRE: <br>
