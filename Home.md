@@ -1,8 +1,11 @@
 - [[Notes]]
+### Windows
 - [[Windows Local Privilege Escalation]]
 - [[LOLBins]]
 - [[StagingAndExfiltration]]
 - [[InitialAccessAndExecution]]
 - [[FirstCampaign]]
+### Linux
 - [[LinuxPRIVESC]]
 - [[Linux Enumeration]]
+- [[Linux Initial Access]]
