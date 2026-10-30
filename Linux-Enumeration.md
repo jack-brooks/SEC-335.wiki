@@ -292,10 +292,6 @@ MITRE: T1083
 Script name: `enumerate.sh`
 ```
 # Runs all 32 commands and writes each to its own file in /tmp/enumeration/.
-# Run as the standard lab user:  ./enumerate.sh
-# Commands needing root use sudo; where the account can't elevate, the file
-# captures the error (that denial is itself a documented finding).
- 
 OUT=/tmp/enumeration
 mkdir -p "$OUT"
  
