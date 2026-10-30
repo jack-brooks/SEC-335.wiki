@@ -1,6 +1,5 @@
 - [[Home]]
 # Task 1: Enumeration
-# Task 1: Enumeration
 ## Baseline Commands
 
 ### 1. Current user, groups, and privileges
