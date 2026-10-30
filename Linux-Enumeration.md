@@ -287,3 +287,114 @@ MITRE: T1083
 * **Gathers**: Queries DNS records and, where a server is misconfigured, attempts a full zone transfer (AXFR) that dumps every record at once.
 * **Why an attacker wants it**: DNS maps internal hostnames and services, and a successful zone transfer hands over the entire internal naming scheme, giving a ready-made map of the network to target.
 * **MITRE**: T1016, T1018, T1590
+
+## Enumeration Script
+Script name: `enumerate.sh`
+```
+# Runs all 32 commands and writes each to its own file in /tmp/enumeration/.
+# Run as the standard lab user:  ./enumerate.sh
+# Commands needing root use sudo; where the account can't elevate, the file
+# captures the error (that denial is itself a documented finding).
+ 
+OUT=/tmp/enumeration
+mkdir -p "$OUT"
+ 
+# 1  Current user, groups, privileges
+id > "$OUT/01_users_groups_privs" 2>&1
+ 
+# 2  Running processes
+ps aux > "$OUT/02_running_processes" 2>&1
+ 
+# 3  Open network sockets and connections
+ss -tulpn > "$OUT/03_network_sockets" 2>&1
+ 
+# 4  Running services
+systemctl list-units --type=service --state=running > "$OUT/04_running_services" 2>&1
+ 
+# 5  All local user accounts
+cat /etc/passwd > "$OUT/05_local_users" 2>&1
+ 
+# 6  All local groups
+cat /etc/group > "$OUT/06_local_groups" 2>&1
+ 
+# 7  Users in the sudo group
+getent group sudo > "$OUT/07_sudo_group" 2>&1
+ 
+# 8  Network configuration (IP, gateway, DNS)
+{ echo "== ip addr =="; ip addr; echo "== ip route =="; ip route; echo "== resolv.conf =="; cat /etc/resolv.conf; } > "$OUT/08_network_config" 2>&1
+ 
+# 9  Firewall policies (root)
+sudo iptables -L -n -v > "$OUT/09_firewall" 2>&1
+ 
+# 10 ARP table
+ip neigh > "$OUT/10_arp_table" 2>&1
+ 
+# 11 SMB sessions (root; requires samba)
+sudo smbstatus > "$OUT/11_smb_sessions" 2>&1
+ 
+# 12 System information
+{ echo "== uname -a =="; uname -a; echo "== hostnamectl =="; hostnamectl; } > "$OUT/12_system_info" 2>&1
+ 
+# 13 Sudo privileges incl NOPASSWD
+sudo -l > "$OUT/13_sudo_privs" 2>&1
+ 
+# 14 Logged-in users, sessions, login history
+{ echo "== who =="; who; echo "== w =="; w; echo "== last =="; last; echo "== lastlog =="; lastlog; } > "$OUT/14_logins_sessions" 2>&1
+ 
+# 15 Shell command history
+cat ~/.bash_history > "$OUT/15_shell_history" 2>&1
+ 
+# 16 Environment variables
+env > "$OUT/16_env_vars" 2>&1
+ 
+# 17 SUID and SGID binaries
+{ echo "== SUID =="; find / -perm -4000 -type f 2>/dev/null; echo "== SGID =="; find / -perm -2000 -type f 2>/dev/null; } > "$OUT/17_suid_sgid" 2>&1
+ 
+# 18 File capabilities
+getcap -r / 2>/dev/null > "$OUT/18_file_capabilities"
+ 
+# 19 Scheduled tasks: cron + systemd timers
+{ echo "== crontab -l =="; crontab -l 2>&1; echo "== /etc/crontab =="; cat /etc/crontab 2>&1; echo "== /etc/cron.* =="; ls -la /etc/cron.* 2>&1; echo "== timers =="; systemctl list-timers --all; } > "$OUT/19_scheduled_tasks" 2>&1
+ 
+# 20 Installed security tools / EDR agents
+{ echo "== processes =="; ps aux | grep -iE 'falcon|crowd|clamav|wazuh|osquery|auditd' | grep -v grep; echo "== services =="; systemctl list-units --type=service | grep -iE 'falcon|crowd|clamav|wazuh|osquery|auditd'; } > "$OUT/20_security_tools" 2>&1
+ 
+# 21 Installed software package inventory
+dpkg -l > "$OUT/21_installed_packages" 2>&1
+ 
+# 22 Kernel version and build
+{ echo "== uname -a =="; uname -a; echo "== /proc/version =="; cat /proc/version; } > "$OUT/22_kernel_info" 2>&1
+ 
+# 23 Mounted filesystems and free disk space
+{ echo "== mount =="; mount; echo "== df -h =="; df -h; echo "== fstab =="; cat /etc/fstab; } > "$OUT/23_mounts_disk" 2>&1
+ 
+# 24 SSH keys, authorized_keys, config
+{ echo "== ~/.ssh =="; ls -la ~/.ssh 2>&1; echo "== authorized_keys =="; cat ~/.ssh/authorized_keys 2>&1; echo "== sshd_config =="; cat /etc/ssh/sshd_config 2>&1; } > "$OUT/24_ssh_keys_config" 2>&1
+ 
+# 25 Password hash store - perms and readability
+{ echo "== perms =="; ls -l /etc/shadow; echo "== contents =="; cat /etc/shadow; } > "$OUT/25_shadow_perms" 2>&1
+ 
+# 26 Authentication events / failed logins (root)
+grep -iE 'fail|invalid' /var/log/auth.log > "$OUT/26_auth_events" 2>&1
+ 
+# 27 Running containers / docker socket perms
+{ echo "== docker ps =="; docker ps 2>&1; echo "== docker.sock =="; ls -l /var/run/docker.sock 2>&1; } > "$OUT/27_containers" 2>&1
+ 
+# 28 SELinux or AppArmor status
+{ echo "== sestatus =="; sestatus 2>&1; echo "== getenforce =="; getenforce 2>&1; echo "== aa-status =="; aa-status 2>&1; } > "$OUT/28_mac_status" 2>&1
+ 
+# 29 Exported NFS / network shares
+{ echo "== /etc/exports =="; cat /etc/exports 2>&1; echo "== exportfs -v =="; exportfs -v 2>&1; echo "== showmount =="; showmount -e localhost 2>&1; } > "$OUT/29_nfs_exports" 2>&1
+ 
+# 30 Hostname, FQDN, domain membership
+{ echo "== hostname -f =="; hostname -f; echo "== hostnamectl =="; hostnamectl; echo "== /etc/hosts =="; cat /etc/hosts; echo "== realm list =="; realm list 2>&1; } > "$OUT/30_hostname_domain" 2>&1
+ 
+# 31 World-writable files and directories
+{ echo "== dirs =="; find / -xdev -type d -perm -0002 2>/dev/null; echo "== files =="; find / -xdev -type f -perm -0002 2>/dev/null; } > "$OUT/31_world_writable" 2>&1
+ 
+# 32 Files opened by processes (incl deleted-but-open)
+{ echo "== lsof -nP =="; lsof -nP 2>&1; echo "== lsof +L1 =="; lsof +L1 2>&1; } > "$OUT/32_open_files" 2>&1
+ 
+echo "Done. 32 files written to $OUT:"
+ls -la "$OUT"
+```
