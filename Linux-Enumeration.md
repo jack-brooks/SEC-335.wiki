@@ -288,7 +288,7 @@ MITRE: T1083
 * **Why an attacker wants it**: DNS maps internal hostnames and services, and a successful zone transfer hands over the entire internal naming scheme, giving a ready-made map of the network to target.
 * **MITRE**: T1016, T1018, T1590
 
-## Enumeration Script
+# Enumeration Script
 Script name: `enumerate.sh`
 ```
 # Runs all 32 commands and writes each to its own file in /tmp/enumeration/.
@@ -398,3 +398,5 @@ grep -iE 'fail|invalid' /var/log/auth.log > "$OUT/26_auth_events" 2>&1
 echo "Done. 32 files written to $OUT:"
 ls -la "$OUT"
 ```
+
+# Compression
