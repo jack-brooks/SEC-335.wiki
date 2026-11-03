@@ -398,3 +398,30 @@ Execution:<br>
 <img width="732" height="192" alt="image" src="https://github.com/user-attachments/assets/f4aac899-ff2f-4452-95c0-144acb54d1fd" />
 
 # Compression
+Only `tar` and `gzip` were installed on this machine so we'll compress with `tar -z`<br>
+
+Create another directory to hold the archive:
+```
+mkdir -p /tmp/archive
+```
+
+Move needed files to `/tmp/archive`:
+```
+cp /tmp/enumeration/!(*.sh) /tmp/archive
+```
+
+Compress archive:
+```
+tar -czvf enumeration.tar.gz -C /tmp archive
+```
+
+Flag | Meaning
+-- | --
+-c | Create archive
+-z | Compress with gzip
+-v | Verbose: list each file as it is added
+-f enumeration.tar.gz | Name of the archive file to write
+-C /tmp archive | Change to /tmp then add the archive folder
+
+Output:<br>
+<img width="650" height="607" alt="image" src="https://github.com/user-attachments/assets/f883bad7-64dc-4ed5-a099-7dd9140ec9d2" />
