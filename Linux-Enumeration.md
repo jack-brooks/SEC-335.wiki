@@ -320,13 +320,13 @@ getent group sudo > "$OUT/07_sudo_group" 2>&1
 { echo "== ip addr =="; ip addr; echo "== ip route =="; ip route; echo "== resolv.conf =="; cat /etc/resolv.conf; } > "$OUT/08_network_config" 2>&1
  
 # 9  Firewall policies (root)
-sudo iptables -L -n -v > "$OUT/09_firewall" 2>&1
+iptables -L -n -v > "$OUT/09_firewall" 2>&1
  
 # 10 ARP table
 ip neigh > "$OUT/10_arp_table" 2>&1
  
 # 11 SMB sessions (root; requires samba)
-sudo smbstatus > "$OUT/11_smb_sessions" 2>&1
+smbstatus > "$OUT/11_smb_sessions" 2>&1
  
 # 12 System information
 { echo "== uname -a =="; uname -a; echo "== hostnamectl =="; hostnamectl; } > "$OUT/12_system_info" 2>&1
@@ -392,7 +392,9 @@ grep -iE 'fail|invalid' /var/log/auth.log > "$OUT/26_auth_events" 2>&1
 { echo "== lsof -nP =="; lsof -nP 2>&1; echo "== lsof +L1 =="; lsof +L1 2>&1; } > "$OUT/32_open_files" 2>&1
  
 echo "Done. 32 files written to $OUT:"
-ls -la "$OUT"
+ls "$OUT"
 ```
+Execution:<br>
+
 
 # Compression
