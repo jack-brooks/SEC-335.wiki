@@ -395,6 +395,6 @@ echo "Done. 32 files written to $OUT:"
 ls "$OUT"
 ```
 Execution:<br>
-
+<img width="732" height="192" alt="image" src="https://github.com/user-attachments/assets/f4aac899-ff2f-4452-95c0-144acb54d1fd" />
 
 # Compression
