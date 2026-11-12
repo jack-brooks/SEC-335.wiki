@@ -150,3 +150,20 @@ Once finished, to confirm run `sessions`:<br>
 <img width="821" height="322" alt="{9EB531FA-D2BA-403C-A0CE-3A517B0A752B}" src="https://github.com/user-attachments/assets/62e54673-d054-4009-8e30-d7ed43a9bc97" />
 
 # Verify, Document, Clean Up
+## Final Checklist
+Remove payload from memory:
+```
+sudo rm -f /dev/shm/runrun
+```
+Check for leftover processes:
+```
+ps aux | grep -v grep | grep -E "runrun|backdoor|wavehelper"
+```
+Kill anything that shows up:
+```
+sudo kill <PID>
+```
+Remove `tmp`:
+```
+sudo rm -r /tmp
+```
