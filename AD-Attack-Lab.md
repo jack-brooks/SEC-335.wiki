@@ -1,6 +1,7 @@
 [[Home]]
 
-# Task Index
+# Part 1 - Foundations
+## Task Index
 
 Task | Exercise | Requirement | Evidence to submit (tech journal)
 -- | -- | -- | --
@@ -19,7 +20,7 @@ Task 12 | Pass-the-Hash | Elective (choose 3) | Session opened with hash-only au
 Task 13 | Detection Write-Up | Required (must complete) | For 3 attack steps: the event ID you would hunt, and the query you would run
 Task 14 | Remediation (optional extra credit) | Optional extra credit | krbtgt double-reset evidence + the golden ticket failing afterwards
 
-# Lab Network 
+## Lab Network 
 
 Host | IP (mesh) | Role
 -- | -- | --
@@ -27,7 +28,7 @@ Host | IP (mesh) | Role
 `ws08-win11` | `192.168.77.100` | Windows 11 client — the only Windows workstation. Initial-access target and pivot host for lateral movement.
 `ws08-dc` | `192.168.77.53` | Domain Controller (Server 2025 Core): AD DS + DNS + KDC. Holds every account's keys.
 
-# Users
+## Users
 Account | Password | Role in the story
 -- | -- | --
 `student01` | `ChamplainWaze!` | Low-privilege domain user: your legitimate starting point. Enough to kerberoast (Lesson 6).
@@ -37,7 +38,14 @@ Account | Password | Role in the story
 `WS08\Administrator` | `LabAdmin!2025` | Domain Administrator (RID 500). You will impersonate this account with forged tickets.
 `Docker` (local, ws08-win11) | `admin` | Workstation local admin: the context your RAT runs in. Also the RDP login for the Windows 11 desktop.
 
-# Tooling 
+### Lab Access
+RDP from Kali into the Windows 11 client `ws08-win11` (`192.168.77.100`):
+
+```
+xfreerdp /v:192.168.77.100 /u:<user> /p:<pass> /cert:ignore
+```
+
+## Tooling 
 Tool | Used for
 -- | --
 impacket (`GetUserSPNs`, `secretsdump`, `ticketer`, `smbclient`, `wmiexec`…) | Every Kerberos/AD interaction from Kali: roasting, DCSync, ticket forging, use of forged tickets
@@ -45,3 +53,4 @@ Rubeus + mimikatz (on ws08-win11, `C:\Tools\`) | Windows-side roasting and ticke
 john / hashcat | Offline cracking of the TGS-REP hashes (Lesson 7)
 Metasploit 6 | Listener/RAT (Lesson 4) and psexec delivery with password or hash (Lesson 13)
 faketime | Working around the lab's VM clock skew for Kerberos commands (see the clock-skew box in Lesson 9)
+
