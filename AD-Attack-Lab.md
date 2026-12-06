@@ -93,3 +93,45 @@ xfreerdp /v:192.168.77.100 /u:Docker /p:admin /cert:ignore
 ```
 Remote Desktop:<br>
 <img width="1024" height="748" alt="{746CDF1C-4810-4380-A039-B5E3EC34D185}" src="https://github.com/user-attachments/assets/27469fee-4b23-486d-8af6-bd06f2e15d39" />
+
+## Understanding Kerberos
+### Cast
+* **Client**: you, as student01. You have a password; the domain stores its derived keys.
+* **KDC (Key Distribution Center)**: runs on the Domain Controller. It is two services in one: the AS (Authentication Service, which verifies who you are) and the TGS (Ticket Granting Service, which hands out service tickets).
+* **Service**: anything with an SPN: a SQL server, a web app, or the machine account of the DC itself serving files over SMB.
+* **SPN (Service Principal Name)**: the mapping "this service runs as that account" (e.g. MSSQLSvc/ws08-sql… → svc_sql). Kerberos needs it to know which account's key must encrypt the service ticket.
+* **krbtgt account**: the special account whose key the KDC uses to sign tickets. Nobody logs on as it. Its key is the root of trust of the entire domain: steal it and you can mint tickets the KDC will believe (Lesson 9).
+* **PAC (Privilege Attribute Certificate)**: the blob inside every ticket that states who you are: user RID, group memberships, validity. Services trust it because the KDC signed it. The PAC is why a forged ticket can claim any identity: once you hold the signing key, you write your own biography.
+
+### Three Step Dance
+```
+1. AS-REQ / AS-REP    prove your password            -> receive a TGT
+   "may I have a visitor badge?"
+   The TGT is signed with the krbtgt key. Its PAC says who you are.
+
+2. TGS-REQ / TGS-REP  present the TGT                -> receive a SERVICE TICKET
+   "badge in hand, give me a ticket for THIS one service"
+   The service ticket is encrypted with the SERVICE ACCOUNT's key,
+   and repeats the PAC inside.
+
+3. AP-REQ             present the service ticket      -> you're in
+   The service decrypts it with its OWN key and trusts the PAC.
+```
+
+# Part 2 - Foothold and Roast
+## Initial Access: RAT
+## Recon from the Foothold
+## Kerberoasting
+## Cracking the Hashes
+
+# Part 3 - Forged Tickets
+## DCSync: Domain Keys
+## Golden Ticket
+## Silver Ticket
+## Windows-Side Ticket Ops
+
+# Part 4 - Post-Ex & Defense
+## Post Exploitation
+## psexec & Pass-The-Hash
+## The Full Attack Chain
+## Detection: Blue Team View
