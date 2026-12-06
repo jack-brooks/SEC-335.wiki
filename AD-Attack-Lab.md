@@ -91,3 +91,5 @@ EOF
 ```
 xfreerdp /v:192.168.77.100 /u:Docker /p:admin /cert:ignore
 ```
+Remote Desktop:<br>
+<img width="1024" height="748" alt="{746CDF1C-4810-4380-A039-B5E3EC34D185}" src="https://github.com/user-attachments/assets/27469fee-4b23-486d-8af6-bd06f2e15d39" />
