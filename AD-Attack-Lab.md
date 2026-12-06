@@ -54,3 +54,40 @@ john / hashcat | Offline cracking of the TGS-REP hashes (Lesson 7)
 Metasploit 6 | Listener/RAT (Lesson 4) and psexec delivery with password or hash (Lesson 13)
 faketime | Working around the lab's VM clock skew for Kerberos commands (see the clock-skew box in Lesson 9)
 
+## TASK 1: Lab Access & Tool Check
+### Position Checks:
+Commands:
+```
+hostname -I
+ping -c 2 -W 2 192.168.77.53
+nc -z -v -w 3 192.168.77.53 88
+nc -z -v -w 3 192.168.77.53 389
+nc -z -v -w 3 192.168.77.53 445
+```
+Output:<br>
+<img width="503" height="466" alt="{96646A73-985E-4EBF-ACAB-3017FAA8558C}" src="https://github.com/user-attachments/assets/b1a7bb45-ba4b-4d33-80fe-427497e93ed0" />
+
+## Write /tmp/krb5.conf
+```
+cat > /tmp/krb5.conf << 'EOF'
+[libdefaults]
+    default_realm = WS08.LOCAL
+    dns_lookup_kdc = false
+    dns_lookup_realm = false
+    rdns = false
+    ticket_lifetime = 24h
+    forwardable = true
+[realms]
+    WS08.LOCAL = {
+        kdc = 192.168.77.53
+        admin_server = 192.168.77.53
+    }
+[domain_realm]
+    .ws08.local = WS08.LOCAL
+    ws08.local = WS08.LOCAL
+EOF
+```
+## rdp and verify Desktop access
+```
+xfreerdp /v:192.168.77.100 /u:Docker /p:admin /cert:ignore
+```
