@@ -241,11 +241,10 @@ WS08-DC$:aes256-cts-hmac-sha1-96:6aeaff68357aea217ac90d7591c108a0ba45f679b9650fb
 DCSync is difficult to detect because it abuses a legitimate Active Directory feature rather than exploiting a vulnerability. The MS-DRSR (Directory Replication Service Remote Protocol) is the same protocol domain controllers use to replicate directory changes between each other. When `impacket-secretsdump` runs as `svc_backup`, it sends a valid replication request over the network. No code executes on the DC, no files are written, no services are installed. To a network monitor, the traffic looks identical to routine DC synchronization. The only anomaly is that the source of the replication request is a workstation, not a domain controller. Without specific monitoring for Event ID 4662, this attack is effectively invisible.
 
 ## Golden Ticket
+
 ## Silver Ticket
-## Windows-Side Ticket Ops
 
 # Part 4 - Post-Ex & Defense
 ## Post Exploitation
-## psexec & Pass-The-Hash
-## The Full Attack Chain
-## Detection: Blue Team View
+## Pass-The-Hash
+## Detection Write Up
